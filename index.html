@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio Tugas &amp; Projek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a href="#atas" class="logo">&lt;/&gt; Portofolioku</a>
+  <div class="nav-right"><button id="loginBtn" class="btn">Masuk admin</button><button id="themeBtn" class="icon-btn" aria-label="Ganti tema">◐</button></div>
+</header>
+
+<main id="atas">
+  <section class="hero">
+    <p class="hello">Halo, saya</p>
+    <h1 id="heroName">Heru Prasetyo</h1>
+    <p class="role">Saya seorang praktisi cyber security yang fokus menjaga sistem dan data tetap aman. Saya terbiasa mencari celah keamanan sebelum dimanfaatkan orang lain, mulai dari uji penetrasi (penetration testing), analisis kerentanan, hingga mengamankan jaringan dan aplikasi web. Saya berbasis di Cirebon, Jawa Barat, dan terus belajar lewat latihan CTF serta riset keamanan.</p>
+    <div class="stats">
+      <div><b id="statTotal">0</b><span>Project</span></div>
+      <div><b id="statTech">0</b><span>Teknologi</span></div>
+      <div><b id="statYear">-</b><span>Terbaru</span></div>
+    </div>
+    <button class="btn primary" id="addBtn">+ Tambah project</button>
+  </section>
+
+  <section class="works" id="projek">
+    <div class="toolbar">
+      <h2>Project saya</h2>
+      <input id="search" type="search" placeholder="Cari judul atau teknologi…" aria-label="Cari project">
+      <select id="filter" aria-label="Filter kategori"><option value="">Semua kategori</option></select>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>Belum ada project yang cocok. Klik “Tambah project” untuk mulai.</p>
+  </section>
+</main>
+
+<footer class="foot">Dibuat dengan HTML, CSS, dan JavaScript.</footer>
+
+<dialog id="modal">
+  <form id="form" method="dialog">
+    <h3 id="modalTitle">Tambah project</h3>
+    <label>Judul<input name="title" required maxlength="60"></label>
+    <div class="row">
+      <label>Kategori<input name="category" required maxlength="24" placeholder="Web, Mobile, UI/UX…"></label>
+      <label>Tahun<input name="year" type="number" min="2000" max="2100" required></label>
+    </div>
+    <label>Deskripsi<textarea name="desc" rows="3" required maxlength="240"></textarea></label>
+    <label>Teknologi (pisahkan dengan koma)<input name="tech" placeholder="HTML, CSS, JavaScript"></label>
+    <label>Link project (opsional)<input name="link" type="url" placeholder="https://…"></label>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="cancelBtn">Batal</button>
+      <button type="submit" class="btn primary">Simpan project</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm">
+  <h3>Hapus project ini?</h3>
+  <p id="confirmText"></p>
+  <div class="actions">
+    <button class="btn ghost" id="noBtn">Batal</button>
+    <button class="btn danger" id="yesBtn">Hapus</button>
+  </div>
+</dialog>
+
+<dialog id="loginBox">
+  <form id="loginForm" method="dialog">
+    <h3>Masuk admin</h3>
+    <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="loginCancel">Batal</button>
+      <button type="submit" class="btn primary">Masuk</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
